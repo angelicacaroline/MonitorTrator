@@ -16,7 +16,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.gps.monitortrator.ui.theme.MonitorTratorTheme
 
 data class MonitorTractor(
@@ -62,11 +66,22 @@ fun MonitorTratorScreen(
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp)
     ){
+        Text(text = "=======================================")
         Text(
             text = "Monitor Agricola",
-            style = MaterialTheme.typography.headlineMedium
+            //style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge.copy(
+                fontWeight = FontWeight.Bold,
+                //letterSpacing = 1.5.sp,
+                color = MaterialTheme.colorScheme.primary
+            ),
+            fontFamily = FontFamily.Monospace,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
         )
         Spacer(modifier= Modifier.height(24.dp))
+        Text(text = "=======================================")
+
 
         Text(
             text = "Máquina: ${trator.modelo}",
